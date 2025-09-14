@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+lamoda_autotests.egg-info/PKG-INFO
+lamoda_autotests.egg-info/SOURCES.txt
+lamoda_autotests.egg-info/dependency_links.txt
+lamoda_autotests.egg-info/requires.txt
+lamoda_autotests.egg-info/top_level.txt
+pages/__init__.py
+pages/base_page.py
+pages/cart_page.py
+pages/catalog_page.py
+pages/checkout_page.py
+pages/home_page.py
+pages/product_page.py
+tests/test_e2e_new_women_flow.py

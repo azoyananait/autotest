@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lamoda-autotests"
+version = "0.1.0"
+description = "End-to-end UI tests for lamoda.ru using Selenium, PyTest, POM (Firefox)."
+readme = "README.md"
+authors = [{name = "QA Automation"}]
+requires-python = ">=3.9"
+dependencies = [
+    "selenium>=4.22.0",
+    "pytest>=8.2.0",
+    "pytest-xdist>=3.6.1",
+    "webdriver-manager>=4.0.2",
+    "python-dotenv>=1.0.1"
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+    "e2e: end-to-end tests",
+    "smoke: quick sanity checks",
+]

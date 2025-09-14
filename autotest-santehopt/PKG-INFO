@@ -1,0 +1,86 @@
+Metadata-Version: 2.4
+Name: lamoda-autotests
+Version: 0.1.0
+Summary: End-to-end UI tests for lamoda.ru using Selenium, PyTest, POM (Firefox).
+Author: QA Automation
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: selenium>=4.22.0
+Requires-Dist: pytest>=8.2.0
+Requires-Dist: pytest-xdist>=3.6.1
+Requires-Dist: webdriver-manager>=4.0.2
+Requires-Dist: python-dotenv>=1.0.1
+
+# Lamoda UI Autotests (Selenium + PyTest + POM, Firefox)
+
+> **Note about the target site**: the brief mentions an online store and provides Lamoda page flows.
+> This project automates Lamoda's "New" women's catalog with complex filters, sort ("More expensive first"),
+> size selection (42), cart flow, and initiates checkout (stops before payment).
+
+## Tech stack
+- Python 3.10+
+- Selenium 4 (Firefox/Gecko)
+- PyTest (+ xdist for parallel runs)
+- Page Object Model (POM)
+- webdriver-manager (automatic geckodriver)
+- OOP composition for page/fragment objects
+- Rich assertions/verification of business rules
+
+## Project layout
+```text
+lamoda_autotests/
+├─ pages/
+│  ├─ base_page.py
+│  ├─ home_page.py
+│  ├─ catalog_page.py
+│  ├─ product_page.py
+│  ├─ cart_page.py
+│  └─ checkout_page.py
+├─ tests/
+│  ├─ test_e2e_new_women_flow.py
+│  └─ conftest.py
+├─ utils/
+│  └─ helpers.py
+├─ .env.example
+├─ pyproject.toml
+└─ README.md
+```
+
+## How to run
+1. Create and activate a virtualenv.
+2. Install dependencies:
+   ```bash
+   pip install -e .
+   ```
+3. Run tests on Firefox:
+   ```bash
+   pytest -m e2e -s
+   ```
+   Headless mode is default; set `HEADLESS=false` in `.env` to see the browser.
+   Add `-n auto` for parallel execution (if you later add more tests).
+
+## Environment
+Copy `.env.example` to `.env` and adjust as needed:
+```ini
+BASE_URL=https://www.lamoda.ru/
+HEADLESS=true
+PAGE_LOAD_TIMEOUT=60
+EXPLICIT_WAIT_TIMEOUT=25
+```
+
+## Design & verification
+- **POM**: Each page encapsulates locators + behaviors. Catalog filters are modeled as behaviors with resilient locators
+  (avoid brittle absolute XPaths).
+- **Business rules verified**:
+  - URL reflects "new" listing and applied filters.
+  - Sorting "More expensive first" actually yields a non-increasing price sequence on the first N items.
+  - Size filter (42) is applied and a purchasable size is chosen on PDP.
+  - Cart counter increments; prices are consistent between PLP/PDP/cart.
+  - Checkout initiation lands on the expected step (stops before payment, avoids making an order).
+- **Stability**:
+  - Uses explicit waits; resilient XPaths/CSS with text matching; retries for dynamic shelves; JS scrolling where needed.
+
+## Notes & fallbacks
+- E-commerce UIs change frequently. If a selector stops working, search by visible Russian text first,
+  then attribute-driven CSS/XPath. Fallback locators are included for common variants.
+- If checkout requires authentication in your region or A/B bucket, the test marks xfail at that step with a clear reason.
